@@ -14,7 +14,7 @@ import { PUBLISHER_TOKEN, PLACEMENT_CODE } from "./constants";
 
 interface Message {
   id: string;
-  role: string;
+  role: "user" | "assistant";
   content: string;
   createdAt: Date;
 }
@@ -74,6 +74,7 @@ export default function Home() {
           publisherToken={PUBLISHER_TOKEN}
           userId={userId}
           userEmail="test@test.com"
+          userPhone="+14155550123"
           conversationId={conversationId}
           enabledPlacementCodes={[PLACEMENT_CODE]}
           onDebugEvent={(event, data) => {
